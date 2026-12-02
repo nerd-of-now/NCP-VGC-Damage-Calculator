@@ -72,7 +72,7 @@ function buildDescription(description) {
     if (description.isFlowerGiftAtk) {
         output += "Flower Gift ";
     }
-    if (description.isflashFireChamps) {
+    if (description.isFlashFireChamps) {
         output += "Flash Fire Boost ";
     }
     if (description.meFirst) {
@@ -328,7 +328,7 @@ function getFinalSpeed(pokemon, weather, tailwind, swamp, terrain) {
     {
         otherSpeedMods *= 1.5;
     } //e. Slow Start
-    else if (pokemon.ability === "Slow Start")
+    else if (pokemon.ability === "Slow Start" && pokemon.abilityOn)
     {
         otherSpeedMods *= 0.5;
     } //f. 2x Abilities
@@ -554,7 +554,7 @@ function checkSupersweetSyrup(source, target) {
             target.boosts[AT] = Math.min(6, target.boosts[AT] + 2);
         }
         else if (target.ability === "Competitive") {
-            target.boosts[AT] = Math.min(6, target.boosts[SA] + 2);
+            target.boosts[SA] = Math.min(6, target.boosts[SA] + 2);
         }
     }
 }
@@ -595,10 +595,10 @@ function checkIntimidate(source, target) {
 }
 
 function checkSwordShield(pokemon) {
-    if (pokemon.ability === "Intrepid Sword" && (gen !== 9 || pokemon.abilityOn)) {
+    if (pokemon.ability === "Intrepid Sword" && (gen < 9 || pokemon.abilityOn)) {
         pokemon.boosts[AT] = Math.min(6, pokemon.boosts[AT] + 1);
     }
-    else if (pokemon.ability === "Dauntless Shield" && (gen !== 9 || pokemon.abilityOn)) {
+    else if (pokemon.ability === "Dauntless Shield" && (gen < 9 || pokemon.abilityOn)) {
         pokemon.boosts[DF] = Math.min(6, pokemon.boosts[DF] + 1);
     }
     else if (pokemon.ability === "Special Order") {
@@ -687,7 +687,7 @@ function checkEmbodyAspect(pokemon) {
 
 //If we play VGC on a game with Ash Greninja I should just delete this function
 function checkBattleBond(pokemon) {
-    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen == 9) {
+    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen >= 9) {
         pokemon.boosts[AT] = Math.min(6, pokemon.boosts[AT] + 1);
         pokemon.boosts[SA] = Math.min(6, pokemon.boosts[SA] + 1);
         pokemon.boosts[SP] = Math.min(6, pokemon.boosts[SP] + 1);
@@ -1372,11 +1372,11 @@ function basePowerFunc(move, description, turnOrder, attacker, defender, field, 
         //c.iii. Crush Grip, Wring Out, Hard Press
         case "Crush Grip":
         case "Wring Out":
-            basePower = Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
         case "Hard Press":
-            basePower = Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
 
@@ -1960,9 +1960,9 @@ function calcAtMods(move, attacker, defAbility, description, field) {
         description.weather = field.weather;
     }
     //d.i. Flash Fire (Champions)
-    if (gen == 10 && field.isflashFireChamps && !(attacker.ability === "Flash Fire" && attacker.abilityOn) && move.type === "Fire") {
+    if (gen == 10 && field.isFlashFireChamps && !(attacker.ability === "Flash Fire" && attacker.abilityOn) && move.type === "Fire") {
         atMods.push(0x1800);
-        description.isflashFireChamps = true;
+        description.isFlashFireChamps = true;
     }
     //d. 1.5x Offensive Abilities
     if ((attacker.ability === "Guts" && attacker.status !== "Healthy" && move.category === "Physical")
@@ -2294,7 +2294,7 @@ function calcGeneralMods(baseDamage, move, attacker, defender, defAbility, field
             damage[i] = Math.floor(Math.floor(damage[i] * 70) / 100);
         }
         //l. Min Damage Check
-        if (gen <= 9) {
+        if (gen != 9.5) {
             damage[i] = Math.max(1, damage[i]);
         }
         //m. Max Damage Check
