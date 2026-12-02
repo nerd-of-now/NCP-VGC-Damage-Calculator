@@ -174,9 +174,9 @@ $("select.team-selector").bind("change", function () {
 
 function imgChangeCriteria(monName, sourceElem) {
     let finalBool = false;
-    let megaStoneIndex = Object.values(MEGA_STONE_USER_LOOKUP).indexOf(monName);
+    let hasMegaStone = Object.values(MEGA_STONE_USER_LOOKUP).some(v => Array.isArray(v) ? v.includes(monName) : v === monName);
     //Kangaskhanite is only chosen because it's in every game with megas and thus will properly check for the presence of Megas
-    if (((monName.includes("Zygarde") || megaStoneIndex !== -1) && items.includes('Kangaskhanite'))) {
+    if (hasMegaStone && items.includes('Kangaskhanite')) {
         finalBool = true;
     }
     else if ((['Meloetta', 'Keldeo'].includes(monName) || (monName == 'Rayquaza' && 'Mega Rayquaza' in pokedex)) && sourceElem.hasClass('move-selector')) {

@@ -640,7 +640,7 @@ function getFlingPower(item) {
         (item === 'Iron Ball' || (item === 'Big Nugget' && gen >= 8) || (gen == 4 && item === 'Klutz Iron Ball') ? 130
             : ['Hard Stone', 'Room Service'].indexOf(item) !== -1 ? 100
                 : item.indexOf('Plate') !== -1 || ['Deep Sea Tooth', 'Thick Club', 'Grip Claw'].indexOf(item) !== -1 ? 90
-                    : (item.indexOf('ite') !== -1 && item == 'Eviolite') || ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
+                    : ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
                         'Heavy-Duty Boots', 'Quick Claw', 'Razor Claw', 'Safety Goggles'].indexOf(item) !== -1 ? 80
                         : ['Poison Barb', 'Dragon Fang', 'Power Anklet', 'Power Band', 'Power Belt', 'Power Bracer', 'Power Lens',
                             'Power Weight', 'Burn Drive', 'Chill Drive', 'Douse Drive', 'Shock Drive'].indexOf(item) !== -1 ? 70
@@ -653,7 +653,7 @@ function getFlingPower(item) {
                                             'Razor Fang', 'Soul Dew', 'Spell Tag', 'Toxic Orb', 'Twisted Spoon', 'Absorb Bulb', 'Adrenaline Orb',
                                             'Berry Juice', 'Binding Band', 'Eject Button', 'Float Stone', 'Light Clay', 'Luminous Moss',
                                             'Metronome', 'Protective Pads', 'Shell Bell', 'Throat Spray', 'Covert Cloak', 'Loaded Dice',
-                                            'Ability Shield', 'Booster Energy', 'Clear Amulet', 'Punching Glove', 'Big Nugget'].indexOf(item) !== -1 ? 30
+                                            'Ability Shield', 'Booster Energy', 'Clear Amulet', 'Mirror Herb', 'Punching Glove', 'Big Nugget'].indexOf(item) !== -1 ? 30
                                             : 10)
         : isInt;
 }
@@ -881,7 +881,7 @@ var MEGA_STONE_USER_LOOKUP = {
 };
 
 function canMega(item, species) {
-    return item in MEGA_STONE_USER_LOOKUP && MEGA_STONE_USER_LOOKUP[item].includes(species);
+    return item in MEGA_STONE_USER_LOOKUP && (Array.isArray(MEGA_STONE_USER_LOOKUP[item]) ? MEGA_STONE_USER_LOOKUP[item].includes(species) : MEGA_STONE_USER_LOOKUP[item] === species);
 }
 
 const SIGNATURE_Z_MOVE_LOOKUP = {
@@ -1026,11 +1026,12 @@ function cantRemoveItem(defItem, defSpecies, terrain) {
 }
 
 function cantFlingItem(atItem, atSpecies, defAbility) {
-    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf(" ium Z") !== -1 || ["Red Orb", "Blue Orb", "Rusted Sword", "Rusted Shield"].indexOf(atItem) !== -1
+    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf("ium Z") !== -1 || ["Red Orb", "Blue Orb", "Rusted Sword", "Rusted Shield"].indexOf(atItem) !== -1
         || (atSpecies === 'Giratina-Origin' && atItem === "Griseous Orb")
         || (atSpecies === 'Arceus' && atItem.indexOf(" Plate") !== -1)
         || (atSpecies === 'Genesect' && atItem.indexOf(" Drive") !== -1)
         || (atSpecies === 'Silvally' && atItem.indexOf(" Memory") !== -1)
-        || canMega(atItem, atSpecies)
+        || atItem in MEGA_STONE_USER_LOOKUP
+        || LOCK_ITEM_LOOKUP[atSpecies] === atItem
         || (["As One", "Unnerve"].indexOf(defAbility) !== -1 && atItem.indexOf(" Berry") !== -1);
 }

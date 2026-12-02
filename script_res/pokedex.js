@@ -4705,7 +4705,7 @@ var POKEDEX_ADV = $.extend(true, {}, POKEDEX_GSC, {
             "sp": 80
         },
         "w": 71.5,
-        "ab": "Tick Fat",
+        "ab": "Thick Fat",
     },
     "Spinda": {
         "t1": "Normal",
@@ -18481,8 +18481,8 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
         "isAlternateForme": true,
     },
     "Mega Tatsugiri": {
-        "t1": "Water",
-        "t2": "Dragon",
+        "t1": "Dragon",
+        "t2": "Water",
         "bs": {
             "hp": 68,
             "at": 65,
