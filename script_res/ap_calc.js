@@ -2609,15 +2609,42 @@ function getSetOptions(p) {
     return setOptions;
 }
 
-function getSelectOptions(arr, sort, defaultIdx) {
+/**
+ * Returns the index of the first numeric value after the last non-numeric value at the end of a string. If there are only numeric values, returns -1.
+ * @param {string} str
+ */
+function indexOfEndingNumber(str) {
+    for (let i = str.length - 1; i > 0; i--) {
+        if (!(str[i] >= '0' && str[i] <= '9')) {
+            return i + 1;
+        }
+    }
+    return -1;
+}
+
+/**
+ * Sorts strings normally, unless they are equivalent strings save for the final number, then the order is determined by the numeric value of the final number. Purely numeric strings do not apply.
+ * @param {string} a
+ * @param {string} b
+ */
+function sortByEndingNumbers(a, b) {
+    let numIdxA = indexOfEndingNumber(a), numIdxB = indexOfEndingNumber(b);
+    let compareA = a, compareB = b;
+    if (numIdxA == numIdxB && numIdxA > -1) {
+        compareA = a.substring(0, numIdxA);
+        compareB = b.substring(0, numIdxB);
+        if (compareA == compareB) {
+            return +(a.substring(numIdxA, a.length)) - +(b.substring(numIdxB, b.length));
+        }
+    }
+    return compareA > compareB ? 1 : compareA < compareB ? -1 : 0;
+}
+
+function getSelectOptions(arr, sort, defaultIdx = 0) {
     if (sort) {
-        arr.sort();
+        arr.sort(sortByEndingNumbers);
     }
     var r = '';
-    // Zero is of course false too, but this is mostly to coerce undefined.
-    if (!defaultIdx) {
-        defaultIdx = 0;
-    }
     for (var i = 0, n = arr.length; i < n; i++) {
         if (i === defaultIdx) {
             r += '<option value="' + arr[i] + '" selected="selected">' + arr[i] + '</option>';
