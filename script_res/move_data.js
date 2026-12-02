@@ -5751,7 +5751,7 @@ var MOVES_CHAMPIONS_NATDEX = $.extend(true, {}, MOVES_ZA_NATDEX, {
     'Meteor Assault': { bp: 170 },
     'Double Shock': { isPunch: true },
 
-    //THE FOLLOWING IS SUBJECT TO CHANGE SINCE THEY ARE CHANGED IN THE CODE BUT NOT IN THE GAME
+    //THE FOLLOWING IS SUBJECT TO CHANGE SINCE THEY ARE CHANGED IN THE CODE BUT NOT USABLE IN THE GAME
     'Gear Grind': { bp: 60 },
     'Anchor Shot': { bp: 90 },
     'Revelation Dance': { bp: 100 },
@@ -5835,5 +5835,7 @@ var MOVES_CHAMPIONS = {};
     //Moves available starting Regulation M-C
     'Slash', 'Milk Drink', 'Shift Gear', 'Zing Zap', 'Snipe Shot', 'Jaw Lock', 'Octolock', 'Court Change', 'Drum Beating', 'Pyro Ball', 'Overdrive',
     'Meteor Assault', 'Glaive Rush', 'Revival Blessing', 'Double Shock',
+    //Moves available starting Regulation M-D
+    'Conversion', 'Conversion 2', 'Luster Purge', 'Mist Ball', 'Crush Grip', 'Magma Storm', 'Thunder Cage', 'Dragon Energy', 'Doodle',
 ].forEach(e => MOVES_CHAMPIONS[e] = MOVES_CHAMPIONS_NATDEX[e]);
 //Spit Up is commented out because it hasn't been implemented

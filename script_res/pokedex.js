@@ -18348,6 +18348,7 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
             "sp": 67,
         },
         "w": 570,
+        "ab": "Water Compaction",
         "isAlternateForme": true,
     },
     "Mega Darkrai": {
@@ -18491,6 +18492,7 @@ var POKEDEX_ZA_NATDEX = $.extend(true, {}, POKEDEX_SV_NATDEX, {
             "sp": 92,
         },
         "w": 24,
+        "ab": "Special Order",
         "isAlternateForme": true,
     },
     "Mega Baxcalibur": {
@@ -18619,6 +18621,11 @@ var POKEDEX_CHAMPIONS = {};
     'Grapploct', 'Perrserker', "Sirfetch'd", 'Pincurchin', 'Indeedee', 'Pawmot', 'Arboliva', 'Squawkabilly', 'Mabosstiff', 'Baxcalibur',
     //Forms of Regulation M-C additions
     'Persian-Alola', 'Mega Absol Z', 'Mega Salamence', 'Mega Garchomp Z', 'Mega Lucario Z', 'Mega Golisopod', 'Toxtricity-Low-Key', 'Indeedee-F', 'Squawkabilly-Blue', 'Squawkabilly-Yellow', 'Squawkabilly-White', 'Mega Baxcalibur',
+    //Regulation M-D additions
+    'Grumpig', 'Flygon', 'Zangoose', 'Seviper', 'Kecleon', 'Regirock', 'Regice', 'Registeel', 'Latias', 'Latios', 'Porygon-Z', 'Heatran', 'Regigigas', 'Cryogonal',
+    'Cobalion', 'Terrakion', 'Virizion', 'Regieleki', 'Regidrago', 'Grafaiai', 'Flamigo', 'Dondozo', 'Tatsugiri-Curly',
+    //Forms of Regulation M-D additions
+    'Mega Latias','Mega Latios', 'Mega Heatran', 'Tatsugiri-Droopy', 'Tatsugiri-Stretchy', 'Mega Tatsugiri',
 ].forEach(e => POKEDEX_CHAMPIONS[e] = POKEDEX_ZA_NATDEX[e]);
 
 //performs deep copy; necessary to preserve form data for nat dex

@@ -345,6 +345,7 @@ var ABILITIES_CHAMPIONS_NATDEX = ABILITIES_SV.concat([
     'Eelevate',     //Levitate + Beast Boost
     'Fire Mane',    //Fire type Dragon's Maw
     'Aura Guard',   //Fluffy without the Fire weakness
+    'Special Order',    //Pre-nerf Intrepid Sword for Special Attack
 ]);
 
 var ABILITIES_CHAMPIONS = [
@@ -400,4 +401,7 @@ var ABILITIES_CHAMPIONS = [
     //Regulation M-C additions
     'Run Away', 'Liquid Ooze', 'Rattled', 'Grass Pelt', 'Emergency Exit', 'Stakeout', 'Psychic Surge', 'Grassy Surge',
     'Libero', 'Punk Rock', 'Steely Spirit', 'Seed Sower', 'Thermal Exchange', 'Guard Dog', 'Aura Guard',
+    //Regulation M-D additions
+    'Color Change', 'Water Veil', 'Download', 'Slow Start', 'Storm Drain', 'Toxic Boost', 'Water Compaction', 'Battle Bond',
+    'Transistor', "Dragon's Maw", 'Commander', 'Costar', 'Special Order',
 ];

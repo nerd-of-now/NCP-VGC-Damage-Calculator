@@ -1976,7 +1976,7 @@ function Pokemon(pokeInfo) {
         lockItemCheck = "Griseous Core";
         //lockItemCheck = LOCK_ITEM_LOOKUP[''];               
     if (lockItemCheck !== undefined) {
-        var NAME_NON_MATCH_CHECK = ['Ultra Necrozma', 'Mega Floette', 'Mega Zygarde', 'Mega Meowstic'/*, 'Mega Tatsugiri', 'Mega Magearna'*/]; //Last 3 are for future proofing just in case
+        var NAME_NON_MATCH_CHECK = ['Ultra Necrozma', 'Mega Floette', 'Mega Zygarde', 'Mega Meowstic', 'Mega Tatsugiri'/*, 'Mega Magearna'*/]; //Last 3 are for future proofing just in case
         if (this.name && pokemonName && (this.name.includes(pokemonName) || NAME_NON_MATCH_CHECK.includes(this.name))) {    //if this if statement isn't here then sets won't change items from locked items properly
             pokeInfo.find(".item").val(lockItemCheck);
             pokeInfo.find(".item").trigger('change.select2');
@@ -2170,6 +2170,8 @@ function Field() {
     var isBinding = [$("#bindingL").prop("checked"), $("#bindingR").prop("checked")];
     var isAquaRing = [$("#aquaRingL").prop("checked"), $("#aquaRingR").prop("checked")];
     var isNightmare = [$("#nightmareL").prop("checked"), $("#nightmareR").prop("checked")];
+    var isFlashFireChamps = /*(!isNeutralizingGas) ? */[$("#flashFireChampsR").prop("checked"), $("#flashFireChampsL").prop("checked")]/* : false*/;
+    //Current guess is, given that it's now a status, it won't go away when Neutralizing Gas is active
 
     this.getNeutralGas = function () {
         return isNeutralizingGas;
@@ -2193,11 +2195,11 @@ function Field() {
         terrain = "";
     };
     this.getSide = function (i) {
-        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i], isLeechSeed[i], isIngrain[i], isCurse[i], isBinding[i], isAquaRing[i], isNightmare[i]);
+        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i], isLeechSeed[i], isIngrain[i], isCurse[i], isBinding[i], isAquaRing[i], isNightmare[i], isFlashFireChamps[i]);
     };
 }
 
-function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge, isLeechSeed, isIngrain, isCurse, isBinding, isAquaRing, isNightmare) {
+function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge, isLeechSeed, isIngrain, isCurse, isBinding, isAquaRing, isNightmare, isFlashFireChamps) {
     this.format = format;
     this.terrain = terrain;
     this.weather = weather;
@@ -2231,6 +2233,7 @@ function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLi
     this.isBinding = isBinding;
     this.isAquaRing = isAquaRing;
     this.isNightmare = isNightmare;
+    this.isFlashFireChamps = isFlashFireChamps;
 }
 
 var gen, pokedex, setdex, setdexCustom, typeChart, moves, abilities, items, STATS, calculateAllMoves, calcHP, calcStat;
@@ -2529,6 +2532,8 @@ function clearField() {
     $("#aquaRingR").prop("checked", false);
     $("#nightmareL").prop("checked", false);
     $("#nightmareR").prop("checked", false);
+    $("#flashFireChampsL").prop("checked", false);
+    $("#flashFireChampsR").prop("checked", false);
     if (gen == 7.5) {
         $("#singles").prop("checked", true);
     }

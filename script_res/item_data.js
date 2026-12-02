@@ -494,6 +494,9 @@ var ITEMS_CHAMPIONS = [
     //Regulation M-C additions
     'Leek', 'Rocky Helmet', 'Air Balloon', 'Red Card', 'Binding Band', 'Eject Button', 'Normal Gem', 'Salamencite', 'Terrain Extender',
     'Electric Seed', 'Psychic Seed', 'Misty Seed', 'Grassy Seed', 'Absolite Z', 'Garchompite Z', 'Lucarionite Z', 'Golisopite', 'Baxcalibrite',
+    //Regulation M-D additions
+    'Choice Band', 'Toxic Orb', 'Flame Orb', 'Choice Specs', 'Weakness Policy', 'Assault Vest', 'Latiasite', 'Latiosite', 'Adrenaline Orb', 'Mirror Herb',
+    'Heatranite', 'Tatsugirinite',
 ];
 
 function getItemBoostType(item) {
