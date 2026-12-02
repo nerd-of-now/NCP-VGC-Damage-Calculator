@@ -142,7 +142,7 @@ function handleAjax(strURL){
     });
 }
 
-var savecustom = function (sidebarUsed = 0) {
+var savecustom = function (sidebarUsed = 0, saveTeamName = false) {
     //first, to parse it all from the PS format
     var string = document.getElementById('customMon').value;
     var spreadName = document.getElementById('spreadName').value;
@@ -157,7 +157,7 @@ var savecustom = function (sidebarUsed = 0) {
             .done(function (data) {
                 var setGen = gen;
                 console.log(data);
-                if (data['title'].length && spreadName == 'My Custom Set')
+                if (data['title'].length && (saveTeamName || spreadName == 'My Custom Set'))
                     spreadName = data['title'];
                 if (data['notes'].length && data['notes'].indexOf("Format: gen") == 0 && !isNaN(1 * data['notes'][11])) {
                     if (data['notes'].includes("gen9champions")) {
@@ -444,16 +444,23 @@ function processSave(string, spreadName, sidebarUsed, setGen = gen) {
             else if (setGen == 8 && GMAX_LIST.includes(species)) {
                 customFormat["gmax_factor"] = gmax_factor;
             }
-            saveSets(setGen, customFormat, species, spreadName);
-            if (sidebarUsed && a < 6) {
-                if (!sidebarCleared && CURRENT_SIDEBARS[sidebarUsed - 1].length) {
-                    removeSidebarTeam(sidebarUsed);
+            if ([7.5, 9.5].includes(gen)) {
+                sidebarCleared = oldSidebarTeamSave(setGen, customFormat, species, spreadName, sidebarUsed, a, sidebarCleared);
+            }
+            else if (sidebarUsed && a < 6) {
+                if (!sidebarCleared) {
+                    newTeam(sidebarUsed);
+                    document.getElementById(`p${sidebarUsed}-team-name`).value = spreadName;
+                    changeTeamName(sidebarUsed, spreadName);
                 }
                 sidebarCleared = true;
-                sidebarNames = sidebarUsed == 1 ? LEFT_SIDEBAR_NAMES : RIGHT_SIDEBAR_NAMES;
-                CURRENT_SIDEBARS[sidebarUsed - 1].push(species);
-                localStorage['g' + setGen + '_sidebars'] = JSON.stringify(CURRENT_SIDEBARS);
-                saveSets(setGen, customFormat, species, sidebarNames[a]);
+                SAVED_TEAMS[LOADED_TEAMS[sidebarUsed]].push(species);
+                saveTeam(sidebarUsed, spreadName, SAVED_TEAMS[LOADED_TEAMS[sidebarUsed]]);
+
+                saveSets(setGen, customFormat, species, spreadName + ' Team Slot ' + (a + 1));
+            }
+            else {
+                saveSets(setGen, customFormat, species, spreadName);
             }
         }
         if (setGen == gen)
@@ -476,6 +483,14 @@ function saveCustomSidebar(pnum) {
         confirmSave = confirm("The " + (pnum == 1 ? "left" : "right") + " panel has a team loaded already. Saving to that panel will delete the team. Continue?");
     if (confirmSave)
         savecustom(pnum);
+}
+
+function saveTeamAndLoad(pnum) {
+    var confirmSave = true;
+    if (LOADED_TEAMS[pnum] != '')
+        confirmSave = confirm("The " + (pnum == 1 ? "left" : "right") + " panel has a team loaded already. Continue? (The loaded team will still be saved.)");
+    if (confirmSave)
+        savecustom(pnum, true);
 }
 
 
@@ -578,7 +593,9 @@ var savecalc = function (set, spreadName, p, species) {
     saveSets(gen, customFormat, species, spreadName);
     loadSetdexScript();
     //load set that was just saved
-    loadPreset(p, species + " (" + spreadName + ")");
+    if ($(p + 'input.set-selector').val() != species + ' (' + spreadName + ')') {
+        loadPreset(p, species + " (" + spreadName + ")");
+    }
 }
 
 function runSaveCalc(pnum) {
@@ -588,9 +605,12 @@ function runSaveCalc(pnum) {
     actualName = actualName.substring(0, actualName.indexOf(' ('));
     if (actualName in setdex && setName in setdex[actualName] && !(actualName in setdexCustom && setName in setdexCustom[actualName]))
         alert("Set names for Pokemon cannot match one of the calc's presets.\nPlease rename this set and try again.");
-    else if ((LEFT_SIDEBAR_NAMES.indexOf(setName) != -1/* && CURRENT_SIDEBARS[0].length <= parseInt(setName.slice(-1))*/)
-        || (RIGHT_SIDEBAR_NAMES.indexOf(setName) != -1/* && CURRENT_SIDEBARS[1].length <= parseInt(setName.slice(-1))*/))
+    else if (['7.5', '9.5'].includes(gen) && ((LEFT_SIDEBAR_NAMES.indexOf(setName) != -1/* && CURRENT_SIDEBARS[0].length <= parseInt(setName.slice(-1))*/)
+        || (RIGHT_SIDEBAR_NAMES.indexOf(setName) != -1/* && CURRENT_SIDEBARS[1].length <= parseInt(setName.slice(-1))*/)))
         alert("Set name matches naming convention for sidebars. Please use the sidebar buttons to add, save, and delete.");
+    else if (!(['7.5', '9.5'].includes(gen)) && setName.indexOf(' Team Slot ') == setName.length - 12 && setName[setName.length - 1] <= '6' && setName[setName.length - 1] >= '1') {
+        alert("Set name matches naming convention for stored teams. Please rename this set and try again.");
+    }
     else
         savecalc(monSet, document.getElementById('setName' + pnum).value, "#p" + pnum, actualName);
 }
@@ -874,7 +894,7 @@ function storedSetFixes() {
                         }
                         tempCustom[nameChangeItemRequired[mon]['nameChange']][set] = tempCustom[mon][set];
 
-                        if (set.includes(" Sidebar Slot ")) {
+                        if (set.includes(" Team Slot ") && set.substring(0, set.indexOf(' ')) in SAVED_TEAMS) {
                             let sidebarSide = set.includes("Left Sidebar Slot ") ? 0 : set.includes("Right Sidebar Slot ") ? 1 : -1;
                             let sidebarNum = parseInt(set[set.length - 1]) - 1;
                             let tempCurrentSidebars = JSON.parse(localStorage['g' + i + '_sidebars']);
@@ -923,9 +943,8 @@ function storedSetFixes() {
         }
     }
     if (mustLoadSidebar) {
-        loadSidebar();
+        initialLoadSidebar();
     }
-    loadSetdexScript();
 }
 
 function getExportSpecies(set, setMoves) {
@@ -973,4 +992,23 @@ function getExportSpecies(set, setMoves) {
         }
     }
     return exportSpecies;
+}
+
+/**
+ * Uses the old code to save to the sidebars. Should only apply to the Z-A/Let's Go pages, not the main one.
+ * @returns {boolean} the status of the sidebar's clean slate
+ */
+function oldSidebarTeamSave(setGen, customFormat, species, spreadName, sidebarUsed, a, sidebarCleared) {
+    saveSets(setGen, customFormat, species, spreadName);
+    if (sidebarUsed && a < 6) {
+        if (!sidebarCleared && CURRENT_SIDEBARS[sidebarUsed - 1].length) {
+            removeSidebarTeam(sidebarUsed);
+        }
+        sidebarCleared = true;
+        sidebarNames = sidebarUsed == 1 ? LEFT_SIDEBAR_NAMES : RIGHT_SIDEBAR_NAMES;
+        CURRENT_SIDEBARS[sidebarUsed - 1].push(species);
+        localStorage['g' + setGen + '_sidebars'] = JSON.stringify(CURRENT_SIDEBARS);
+        saveSets(setGen, customFormat, species, sidebarNames[a]);
+    }
+    return sidebarCleared;
 }

@@ -101,7 +101,7 @@ function toggleOverflowCustomMods(calledByCustModToggle = false) {
 }
 
 // auto-calc stats and current HP on change
-$(".level").keyup(function() {
+$(".level").keyup(function () {
     var poke = $(this).closest(".poke-info");
     calcHP(poke);
     calcStats(poke);
@@ -1219,8 +1219,8 @@ $(".set-selector").change(function () {
         dontCheckHiddenPower = true;
         if (pokemonName in setdex && setName in setdex[pokemonName]) {
             var set = setdex[pokemonName][setName];
-            if ($.isEmptyObject(setdexCustom) == false && pokemonName in setdexCustom && setName in setdexCustom[pokemonName] && !LEFT_SIDEBAR_NAMES.includes(setName) && !RIGHT_SIDEBAR_NAMES.includes(setName)) {
-                $(this).closest(".poke-info").find(".setCalc").val(setName);
+            if ($.isEmptyObject(setdexCustom) == false && pokemonName in setdexCustom && setName in setdexCustom[pokemonName] && checkSetName(setName)) {
+                //$(this).closest(".poke-info").find(".setCalc").val(setName);
                 $(this).closest(".poke-info").find(".delset").show();
             }
             else {
@@ -1321,6 +1321,7 @@ $(".set-selector").change(function () {
                 pokeObj.find(".friendship").val(70);
             }
         }
+        $(this).closest(".poke-info").find(".setCalc").val(setName);
         abilityObj.change();
         var formeObj = $(this).siblings().find(".forme").parent();
         itemObj.prop("disabled", false);
@@ -1363,6 +1364,16 @@ $(".set-selector").change(function () {
 
     calcQueue--;
 });
+
+function checkSetName(setName) {
+    if (['7.5', '9.5'].includes(gen)) {
+        return !LEFT_SIDEBAR_NAMES.includes(setName) && !RIGHT_SIDEBAR_NAMES.includes(setName);
+    }
+    else {
+        let teamNameIdx = setName.indexOf(' Team Slot ');
+        return teamNameIdx == -1 || !(Object.keys(SAVED_TEAMS).includes(setName.substring(0, teamNameIdx)));
+    }
+}
 
 function showFormes(formeObj, setName, pokemonName, pokemon) {
     var defaultForme = 0;
@@ -2226,9 +2237,10 @@ var gen, pokedex, setdex, setdexCustom, typeChart, moves, abilities, items, STAT
 
 $(".gen").change(function () {
     var genStr = $(this).val();
+    let isMainCalcPage = !(['7.5', '9.5'].includes(genStr));
     gen = +genStr;
 
-    if (!(genStr.includes('.'))) {
+    if (isMainCalcPage) {
         localStorage.setItem("gen", gen);
     }
 
@@ -2375,6 +2387,9 @@ $(".gen").change(function () {
     $(".gen-specific.g" + gen).show();
     $(".gen-specific").not(".g" + gen).hide();
     loadSetdexScript();
+    if (isMainCalcPage) {
+        loadSavedTeams();
+    }
     if (gen >= 5) {
         if (isCustomMods) {
             $(".custom-mods-group").show();
@@ -2426,13 +2441,22 @@ $(".gen").change(function () {
     $("select.ability").find("option").remove().end().append("<option value=\"\">(other)</option>" + abilityOptions);
     var itemOptions = getSelectOptions(items, true);
     $("select.item").find("option").remove().end().append("<option value=\"\">(none)</option>" + itemOptions);
+    if (isMainCalcPage) {
+        var savedTeamSelection = getSelectOptions(Object.keys(SAVED_TEAMS), true);
+        $("select.team-selector").find("option").remove().end().append("<option value=\"\">---</option>" + savedTeamSelection);
+    }
 
     $(".delset").hide();
     resetSetSelectors();
     $(".sidebarMon").hide();
     $(".sidebarAdd").show();
-    loadSidebar(1);
-    loadSidebar(2);
+    if (isMainCalcPage) {
+        initialLoadSidebar();
+    }
+    else {
+        loadSidebar(1);
+        loadSidebar(2);
+    }
 });
 
 function clearField() {
@@ -2712,6 +2736,10 @@ function resetSetSelectors() {
 
 $(document).ready(function () {
     checkaprilfools();
+    if (localStorage["team_names_updated"] != "true" && !(['Legends: Z-A Damage Calculator', "Let's Go: Pikachu/Eevee Damage Calculator"].includes($('.title-text')[0].textContent))) {
+        oldToNewTeamNames();
+    }
+    storedSetFixes();
     $(".stellar-btn").hide();
     getGen();
     $(".terrain-trigger").bind("change keyup", getTerrainEffects);
@@ -2739,8 +2767,15 @@ $(document).ready(function () {
             return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().includes(" " + term.toUpperCase());
         }
     });
+    $(".team-selector").select2({
+        dropdownAutoWidth: true,
+        matcher: function (term, text) {
+            // 2nd condition is for ease of use
+            return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().includes(" " + term.toUpperCase());
+        }
+    });
+    setResultDisplay();
     resetSetSelectors();
-    storedSetFixes();
 });
 
 //var testCalls = 0;

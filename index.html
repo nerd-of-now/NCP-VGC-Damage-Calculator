@@ -132,10 +132,10 @@
                         <input type="checkbox" class="set-toggle" /> Custom sets only
                     </div>
                     <div class="info-group">
-                        <!--<div class="sidebarTeam" id="tL" style="float:right;">
-                        <input class="namet" value="Untitled" style="width:100px;"/>
-                        <button class="renamet" id="renameL" type="button" title="Rename the current team.">Rename</button>
-                    </div>-->
+                        <div class="sidebarTeam" id="tL" style="float:right;">
+                            <input type="text" class="team-name" id="p1-team-name" value="---" style="width:100px;" onchange="changeTeamName(1, this.value)" />
+                            <button class="new-team" id="p1-new-team" type="button" title="Create a new team. The loaded team will be saved." onclick="newTeam(1)">New Team</button>
+                        </div>
                         <div>
                             <label>Type</label>
                             <select class="type1 terrain-trigger calc-trigger"></select>
@@ -162,43 +162,46 @@
                             <input class="weight calc-trigger" value="10.0" />
                         </div>
                     </div>
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" style="float:right;">
-                        <div class="sidebarSlot hide" id="l1">
-                            <button class="pkmnsc" id="pkmnL1" type="button" onclick="loadSidebarSlot(1,1)"><img id="pkmnL1I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL1" type="button" onclick="editSidebarSlot(1,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL1" type="button" onclick="removeSidebarSlot(1,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" id="p1-team-group" style="float:right;">
+                        <div id="p1-team-select-div">
+                            <select class="team-selector small-select" id="p1-team-select" value="Untitled #"></select>
                         </div>
-                        <div class="sidebarSlot hide" id="l2">
-                            <button class="pkmnsc" id="pkmnL2" type="button" onclick="loadSidebarSlot(1,2)"><img id="pkmnL2I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL2" type="button" onclick="editSidebarSlot(1,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL2" type="button" onclick="removeSidebarSlot(1,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot1">
+                            <button class="pkmnsc" id="p1-pkmn1" type="button" onclick="loadSidebarSlot(1,1)"><img class="menu-sprite" id="p1-pkmn1-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit1" type="button" onclick="editSidebarSlot(1,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash1" type="button" onclick="removeSidebarSlot(1,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l3">
-                            <button class="pkmnsc" id="pkmnL3" type="button" onclick="loadSidebarSlot(1,3)"><img id="pkmnL3I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL3" type="button" onclick="editSidebarSlot(1,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL3" type="button" onclick="removeSidebarSlot(1,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot2">
+                            <button class="pkmnsc" id="p1-pkmn2" type="button" onclick="loadSidebarSlot(1,2)"><img class="menu-sprite" id="p1-pkmn2-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit2" type="button" onclick="editSidebarSlot(1,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash2" type="button" onclick="removeSidebarSlot(1,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l4">
-                            <button class="pkmnsc" id="pkmnL4" type="button" onclick="loadSidebarSlot(1,4)"><img id="pkmnL4I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL4" type="button" onclick="editSidebarSlot(1,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL4" type="button" onclick="removeSidebarSlot(1,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot3">
+                            <button class="pkmnsc" id="p1-pkmn3" type="button" onclick="loadSidebarSlot(1,3)"><img class="menu-sprite" id="p1-pkmn3-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit3" type="button" onclick="editSidebarSlot(1,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash3" type="button" onclick="removeSidebarSlot(1,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l5">
-                            <button class="pkmnsc" id="pkmnL5" type="button" onclick="loadSidebarSlot(1,5)"><img id="pkmnL5I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL5" type="button" onclick="editSidebarSlot(1,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL5" type="button" onclick="removeSidebarSlot(1,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot4">
+                            <button class="pkmnsc" id="p1-pkmn4" type="button" onclick="loadSidebarSlot(1,4)"><img class="menu-sprite" id="p1-pkmn4-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit4" type="button" onclick="editSidebarSlot(1,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash4" type="button" onclick="removeSidebarSlot(1,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="l6">
-                            <button class="pkmnsc" id="pkmnL6" type="button" onclick="loadSidebarSlot(1,6)"><img id="pkmnL6I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editL6" type="button" onclick="editSidebarSlot(1,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashL6" type="button" onclick="removeSidebarSlot(1,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p1-slot5">
+                            <button class="pkmnsc" id="p1-pkmn5" type="button" onclick="loadSidebarSlot(1,5)"><img class="menu-sprite" id="p1-pkmn5-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit5" type="button" onclick="editSidebarSlot(1,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash5" type="button" onclick="removeSidebarSlot(1,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarAdd" id="sbL">
-                            <button class="addsc" id="addL" type="button" onclick="addSidebarSlot(1)" title="Add the current Pokémon to the sidebar.">+</button>
+                        <div class="sidebarSlot hide" id="p1-slot6">
+                            <button class="pkmnsc" id="p1-pkmn6" type="button" onclick="loadSidebarSlot(1,6)"><img class="menu-sprite" id="p1-pkmn6-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p1-edit6" type="button" onclick="editSidebarSlot(1,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p1-trash6" type="button" onclick="removeSidebarSlot(1,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarExportDelete hide" id="edL">
-                            <button class="halfsc" id="exportL" type="button" onclick="exportSidebarTeam(1)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
-                            <button class="halfsc" id="deleteL" type="button" onclick="clearSidebar(1)" title="Remove all Pokémon sets on the sidebar."><img width="10" height="10" src="image_res/scorch.png" /></button>
+                        <div class="sidebarAdd" id="sb-add1">
+                            <button class="addsc" id="p1-add" type="button" onclick="addSidebarSlot(1)" title="Add the current Pokémon to the sidebar.">+</button>
+                        </div>
+                        <div class="sidebarExportDelete hide" id="exp-del1">
+                            <button class="halfsc" id="p1-export" type="button" onclick="exportSidebarTeam(1)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
+                            <button class="halfsc" id="p1-delete" type="button" onclick="clearSidebar(1)" style="float:right;" title="Delete this team from the list of teams."><img width="10" height="10" src="image_res/scorch.png" /></button>
                         </div>
                     </div>
                     <div class="info-group">
@@ -640,7 +643,10 @@
                     <button type="button" onclick="savecustom()">Save</button> <button type="button" onclick="deletecustom()">Delete All Custom Sets</button>
                     <br>
                     <br>
-                    <button type="button" onclick="saveCustomSidebar(1)">Import to Left Team</button> <button type="button" style="float:right" onclick="saveCustomSidebar(2)">Import to Right Team</button>
+                    <button type="button" onclick="saveTeamAndLoad(1)">Import to Left Team</button> <button type="button" style="float:right" onclick="saveTeamAndLoad(2)">Import to Right Team</button>
+                    <br>
+                    <br>
+                    <button type="button" id="deleteAllTeamsButton" onclick="deleteAllTeams()">Delete All Teams</button>
                     <p> If you encounter a bug, please report it!</p>
                 </div>
             </div>
@@ -659,6 +665,10 @@
                         <input type="checkbox" class="set-toggle" /> Custom sets only
                     </div>
                     <div class="info-group">
+                        <div class="sidebarTeam" id="tR" style="float:right;">
+                            <input type="text" class="team-name" id="p2-team-name" value="---" style="width:100px;" onchange="changeTeamName(2, this.value)" />
+                            <button class="new-team" id="p2-new-team" type="button" title="Create a new team. The loaded team will be saved." onclick="newTeam(2)">New Team</button>
+                        </div>
                         <div>
                             <label>Type</label>
                             <select class="type1 terrain-trigger calc-trigger"></select>
@@ -685,43 +695,46 @@
                             <input class="weight calc-trigger" value="10.0" />
                         </div>
                     </div>
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" style="float:right;">
-                        <div class="sidebarSlot hide" id="r1">
-                            <button class="pkmnsc" id="pkmnR1" type="button" onclick="loadSidebarSlot(2,1)"><img id="pkmnR1I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR1" type="button" onclick="editSidebarSlot(2,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR1" type="button" onclick="removeSidebarSlot(2,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                    <div class="gen-specific g3 g4 g5 g6 g7 g8 g9 g10" id="p2-team-group" style="float:right;">
+                        <div id="p2-team-select-div">
+                            <select class="team-selector small-select" id="p2-team-select" value="Untitled #"></select>
                         </div>
-                        <div class="sidebarSlot hide" id="r2">
-                            <button class="pkmnsc" id="pkmnR2" type="button" onclick="loadSidebarSlot(2,2)"><img id="pkmnR2I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR2" type="button" onclick="editSidebarSlot(2,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR2" type="button" onclick="removeSidebarSlot(2,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot1">
+                            <button class="pkmnsc" id="p2-pkmn1" type="button" onclick="loadSidebarSlot(2,1)"><img class="menu-sprite" id="p2-pkmn1-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit1" type="button" onclick="editSidebarSlot(2,1)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash1" type="button" onclick="removeSidebarSlot(2,1)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r3">
-                            <button class="pkmnsc" id="pkmnR3" type="button" onclick="loadSidebarSlot(2,3)"><img id="pkmnR3I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR3" type="button" onclick="editSidebarSlot(2,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR3" type="button" onclick="removeSidebarSlot(2,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot2">
+                            <button class="pkmnsc" id="p2-pkmn2" type="button" onclick="loadSidebarSlot(2,2)"><img class="menu-sprite" id="p2-pkmn2-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit2" type="button" onclick="editSidebarSlot(2,2)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash2" type="button" onclick="removeSidebarSlot(2,2)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r4">
-                            <button class="pkmnsc" id="pkmnR4" type="button" onclick="loadSidebarSlot(2,4)"><img id="pkmnR4I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR4" type="button" onclick="editSidebarSlot(2,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR4" type="button" onclick="removeSidebarSlot(2,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot3">
+                            <button class="pkmnsc" id="p2-pkmn3" type="button" onclick="loadSidebarSlot(2,3)"><img class="menu-sprite" id="p2-pkmn3-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit3" type="button" onclick="editSidebarSlot(2,3)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash3" type="button" onclick="removeSidebarSlot(2,3)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r5">
-                            <button class="pkmnsc" id="pkmnR5" type="button" onclick="loadSidebarSlot(2,5)"><img id="pkmnR5I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR5" type="button" onclick="editSidebarSlot(2,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR5" type="button" onclick="removeSidebarSlot(2,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot4">
+                            <button class="pkmnsc" id="p2-pkmn4" type="button" onclick="loadSidebarSlot(2,4)"><img class="menu-sprite" id="p2-pkmn4-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit4" type="button" onclick="editSidebarSlot(2,4)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash4" type="button" onclick="removeSidebarSlot(2,4)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarSlot hide" id="r6">
-                            <button class="pkmnsc" id="pkmnR6" type="button" onclick="loadSidebarSlot(2,6)"><img id="pkmnR6I" src="image_res/empty-slot.png"></button>
-                            <button class="editsc" id="editR6" type="button" onclick="editSidebarSlot(2,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
-                            <button class="trashsc" id="trashR6" type="button" onclick="removeSidebarSlot(2,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
+                        <div class="sidebarSlot hide" id="p2-slot5">
+                            <button class="pkmnsc" id="p2-pkmn5" type="button" onclick="loadSidebarSlot(2,5)"><img class="menu-sprite" id="p2-pkmn5-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit5" type="button" onclick="editSidebarSlot(2,5)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash5" type="button" onclick="removeSidebarSlot(2,5)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarAdd" id="sbR">
-                            <button class="addsc" id="addR" type="button" onclick="addSidebarSlot(2)" title="Add the current Pokémon to the sidebar.">+</button>
+                        <div class="sidebarSlot hide" id="p2-slot6">
+                            <button class="pkmnsc" id="p2-pkmn6" type="button" onclick="loadSidebarSlot(2,6)"><img class="menu-sprite" id="p2-pkmn6-img" src="image_res/empty-slot.png"></button>
+                            <button class="editsc" id="p2-edit6" type="button" onclick="editSidebarSlot(2,6)" title="Overwrite this slot with what's currently in the panel."><img width="10" height="10" src="image_res/save.png" /></button>
+                            <button class="trashsc" id="p2-trash6" type="button" onclick="removeSidebarSlot(2,6)" title="Remove from the sidebar."><img width="10" height="10" src="image_res/trash.png" /></button>
                         </div>
-                        <div class="sidebarExportDelete hide" id="edR">
-                            <button class="halfsc" id="exportR" type="button" onclick="exportSidebarTeam(2)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
-                            <button class="halfsc" id="deleteR" type="button" onclick="clearSidebar(2)" title="Remove all Pokémon sets on the sidebar."><img width="10" height="10" src="image_res/scorch.png" /></button>
+                        <div class="sidebarAdd" id="sb-add2">
+                            <button class="addsc" id="p2-add" type="button" onclick="addSidebarSlot(2)" title="Add the current Pokémon to the sidebar.">+</button>
+                        </div>
+                        <div class="sidebarExportDelete hide" id="exp-del2">
+                            <button class="halfsc" id="p2-export" type="button" onclick="exportSidebarTeam(2)" title="Export all Pokémon sets on the sidebar.">Export Team</button>
+                            <button class="halfsc" id="p2-delete" type="button" onclick="clearSidebar(2)" title="Delete this team from the list of teams."><img width="10" height="10" src="image_res/scorch.png" /></button>
                         </div>
                     </div>
                     <div class="info-group">
@@ -879,6 +892,7 @@
         <script type="text/javascript" src="script_res/ability_data.js"></script>
         <script type="text/javascript" src="script_res/item_data.js"></script>
         <script type="text/javascript" src="script_res/move_data.js"></script>
+        <script type="text/javascript" src="script_res/user_teams.js"></script>
         <script type="text/javascript" src="script_res/ap_calc.js"></script>
         <script type="text/javascript" src="script_res/damage_MASTER.js"></script>
         <script type="text/javascript" src="script_res/damage_SV.js"></script>
@@ -893,6 +907,5 @@
         <script type="text/javascript" src="afd_res/noise.js"></script>
         <script type="text/javascript" src="afd_res/pokedex_afd24.js"></script>
         <script type="text/javascript" src="afd_res/setdex_afd24.js"></script>
-        <script type="text/javascript" src="script_res/sidebars.js"></script>
     </body>
 </html>

@@ -293,6 +293,10 @@ input.custmod.calc-trigger{
 .small-select.select2-dropdown-open .select2-choice .select2-arrow b {
     background-position: -18px -4px;
 }
+.small-select.select2-container.team-selector {
+    min-width: 114.25px;
+    max-width: 114.25px;
+}
 
 .hp-bar {
     -webkit-appearance: none;
@@ -411,6 +415,12 @@ button.pkmnsc, button.trashsc, button.editsc, button.addsc{
 }
 .dark #mainResult:hover {
     color:#9f9f9f;
+}
+
+.menu-sprite {
+    height: 30px;
+    width: 40px;
+    object-fit: none;
 }
 
 #toast {
