@@ -259,7 +259,7 @@ $(".sd .base, .sd .evs, .sd .ivs, .sd .avs, .sd .sps").bind("keyup change", func
 $(".sp .base, .sp .evs, .sp .ivs, .sp .avs, .sp .sps").bind("keyup change", function() {
     calcStat($(this).closest(".poke-info"), 'sp');
 });
-$(".evs").bind("keyup change", function() {
+$(".evs").bind("keyup change", function () {
     calcEvTotal($(this).closest(".poke-info"));
 });
 $(".ivs").bind("keyup change", function () {
@@ -416,7 +416,7 @@ $(".hp-bar").on("input", function () {
 
 $(".tera-type").bind("keyup change", function () {
     var poke = $(this).closest(".poke-info");
-    teraStellarBtns(poke, poke.find(".tera").prop("checked"), $(this).val() === 'Stellar')
+    teraStellarBtns(poke, poke.find(".tera").prop("checked"), $(this).val() === 'Stellar');
 });
 
 function teraStellarBtns(poke, isTera, isStellar) {
@@ -770,7 +770,7 @@ $(".status").bind("keyup change", function() {
 });
 
 // auto-update move details on select
-$(".move-selector").change(function() {
+$(".move-selector").change(function () {
     var moveName = $(this).val();
     var move = moves[moveName] || moves['(No Move)'];
     var moveGroupObj = $(this).parent();
@@ -1698,7 +1698,7 @@ function calcUserHP(move, user, target, minDamage, maxDamage, isLeechSeed) {
                 userMaxDamage -= Math.max(1, Math.floor(usedMax / (8 * dynamaxHP)));
             }
         }
-        else if (userItem == "Life Orb" && move.category != "Status") {
+        else if (userItem == "Life Orb" && move.category != "Status" && user.ability != "Magic Guard") {
             userMinDamage += Math.max(1, Math.floor(user.maxHP / (10 * dynamaxHP)));
             userMaxDamage += Math.max(1, Math.floor(user.maxHP / (10 * dynamaxHP)));
         }
