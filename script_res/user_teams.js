@@ -598,6 +598,53 @@ function oldToNewTeamNames() {
     localStorage["team_names_updated"] = "true";
 }
 
+function fixTeamConversion() {
+    for (let i = 1; i <= 10; i++) {
+        if (`g${i}_loadedteams` in localStorage || `g${i}_userteams` in localStorage) {
+            let tempLoaded = JSON.parse(localStorage[`g${i}_loadedteams`]);
+            let tempSaved = JSON.parse(localStorage[`g${i}_userteams`]);
+            let tempCustomGen = `custom_gen_${i}` in localStorage ? JSON.parse(localStorage[`custom_gen_${i}`]) : -1;
+            let changeLoaded = false, changeSaved = false;
+            if (tempCustomGen == -1) {
+                for (teamName in tempSaved) {
+                    tempSaved[teamName] = [];
+                }
+                changeSaved = true;
+            }
+            if (tempLoaded[1] != "" && !(tempLoaded[1] in tempSaved)) {
+                tempLoaded[1] = '';
+                changeLoaded = true;
+            }
+            if (tempLoaded[2] != "" && !(tempLoaded[2] in tempSaved)) {
+                tempLoaded[2] = '';
+                changeLoaded = true;
+            }
+            if (!changeSaved && !($.isEmptyObject(tempSaved))) {
+                for (let teamName in tempSaved) {
+                    let spliceList = [];
+                    for (let j = 0; j < tempSaved[teamName].length; j++) {
+                        if (!(tempSaved[teamName][j] in tempCustomGen) || !(`${teamName} Team Slot ${j + 1}` in tempCustomGen[tempSaved[teamName][j]])) {
+                            spliceList.push(tempSaved[teamName].indexOf(tempSaved[teamName][j]));
+                        }
+                    }
+                    spliceList.sort().reverse();
+                    for (let idx of spliceList) {
+                        tempSaved[teamName].splice(idx, 1);
+                        changeSaved = true;
+                    }
+                }
+            }
+            if (changeSaved) {
+                localStorage[`g${i}_userteams`] = JSON.stringify(tempSaved);
+            }
+            if (changeLoaded) {
+                localStorage[`g${i}_loadedteams`] = JSON.stringify(tempLoaded);
+            }
+        }
+    }
+    localStorage['fix_update_issue'] = "true";
+}
+
 function deleteAllTeams() {
     if (!confirm("WARNING: this will delete ALL saved teams and remove their corresponding custom sets. This cannot be undone. Continue?")) {
         return;

@@ -2744,6 +2744,9 @@ $(document).ready(function () {
     if (localStorage["team_names_updated"] != "true" && !(['Legends: Z-A Damage Calculator', "Let's Go: Pikachu/Eevee Damage Calculator"].includes($('.title-text')[0].textContent))) {
         oldToNewTeamNames();
     }
+    if (localStorage["fix_update_issue"] != "true" && !(['Legends: Z-A Damage Calculator', "Let's Go: Pikachu/Eevee Damage Calculator"].includes($('.title-text')[0].textContent))) {
+        fixTeamConversion();
+    }
     storedSetFixes();
     $(".stellar-btn").hide();
     getGen();
