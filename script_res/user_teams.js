@@ -53,7 +53,7 @@ function saveTeam(pnum, teamName, teamList, deleteOldName = false) {
 }
 
 function deleteTeam(pnum, isDeleteAll = false) {
-    if ($.isEmptyObject(SAVED_TEAMS)) {
+    if ($.isEmptyObject(SAVED_TEAMS) && !isDeleteAll) {
         return;
     }
     else if (!isDeleteAll) {
@@ -662,7 +662,6 @@ function deleteAllTeams() {
     LOADED_TEAMS = { 1: '', 2: '' };
     localStorage['g' + gen + '_loadedteams'] = JSON.stringify(LOADED_TEAMS);
     deleteTeam(1, true);
-    deleteTeam(2, true);
 
     //reloadSidebar(1);
     //checkVisibleButtons(1);
