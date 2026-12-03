@@ -72,7 +72,7 @@ function buildDescription(description) {
     if (description.isFlowerGiftAtk) {
         output += "Flower Gift ";
     }
-    if (description.isflashFireChamps) {
+    if (description.isFlashFireChamps) {
         output += "Flash Fire Boost ";
     }
     if (description.meFirst) {
@@ -1960,9 +1960,9 @@ function calcAtMods(move, attacker, defAbility, description, field) {
         description.weather = field.weather;
     }
     //d.i. Flash Fire (Champions)
-    if (gen == 10 && field.isflashFireChamps && !(attacker.ability === "Flash Fire" && attacker.abilityOn) && move.type === "Fire") {
+    if (gen == 10 && field.isFlashFireChamps && !(attacker.ability === "Flash Fire" && attacker.abilityOn) && move.type === "Fire") {
         atMods.push(0x1800);
-        description.isflashFireChamps = true;
+        description.isFlashFireChamps = true;
     }
     //d. 1.5x Offensive Abilities
     if ((attacker.ability === "Guts" && attacker.status !== "Healthy" && move.category === "Physical")
