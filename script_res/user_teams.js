@@ -564,6 +564,8 @@ function oldToNewTeamNames() {
                 }
             }
             if (didChange) {
+                LOADED_TEAMS = { 1: '', 2: '' };
+                SAVED_TEAMS = {};
                 localStorage["custom_gen_" + i] = JSON.stringify(ALL_SETDEX_CUSTOM[i]);
                 if (!($.isEmptyObject(tempTeamHold.left))) {
                     SAVED_TEAMS['Calc 1'] = [];
