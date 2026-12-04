@@ -640,7 +640,7 @@ function getFlingPower(item) {
         (item === 'Iron Ball' || (item === 'Big Nugget' && gen >= 8) || (gen == 4 && item === 'Klutz Iron Ball') ? 130
             : ['Hard Stone', 'Room Service'].indexOf(item) !== -1 ? 100
                 : item.indexOf('Plate') !== -1 || ['Deep Sea Tooth', 'Thick Club', 'Grip Claw'].indexOf(item) !== -1 ? 90
-                    : item.indexOf('ite') !== -1 || ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
+                    : Object.keys(MEGA_STONE_USER_LOOKUP).includes(item) || ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
                         'Heavy-Duty Boots', 'Quick Claw', 'Razor Claw', 'Safety Goggles'].indexOf(item) !== -1 ? 80
                         : ['Poison Barb', 'Dragon Fang', 'Power Anklet', 'Power Band', 'Power Belt', 'Power Bracer', 'Power Lens',
                             'Power Weight', 'Burn Drive', 'Chill Drive', 'Douse Drive', 'Shock Drive'].indexOf(item) !== -1 ? 70
@@ -1023,12 +1023,13 @@ function cantRemoveItem(defItem, defSpecies, terrain) {
         || LOCK_ITEM_LOOKUP[defSpecies] === defItem
         || (defSpecies === "Arceus" && defItem.indexOf(" Plate") !== -1)
         || (defSpecies === "Genesect" && defItem.indexOf(" Drive") !== -1)
-        || (defSpecies === "Silvally" && defItem.indexOf(" Memory") !== -1);
+        || (defSpecies === "Silvally" && defItem.indexOf(" Memory") !== -1)
+        || (defSpecies === 'Giratina-Origin' && gen >= 9 && defItem === "Griseous Core");
 }
 
 function cantFlingItem(atItem, atSpecies, defAbility, atAbility) {
-    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf("ium Z") !== -1 || ["Red Orb", "Blue Orb", "Rusted Sword", "Rusted Shield"].indexOf(atItem) !== -1
-        || (atSpecies === 'Giratina-Origin' && atItem === "Griseous Orb")
+    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf("ium Z") !== -1 || (atSpecies in LOCK_ITEM_LOOKUP && atItem == LOCK_ITEM_LOOKUP[atSpecies])
+        || (atSpecies === 'Giratina-Origin' && gen >= 9 && atItem === "Griseous Core")
         || (atSpecies === 'Arceus' && atItem.indexOf(" Plate") !== -1)
         || (atSpecies === 'Genesect' && atItem.indexOf(" Drive") !== -1)
         || (atSpecies === 'Silvally' && atItem.indexOf(" Memory") !== -1)
