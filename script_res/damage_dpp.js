@@ -339,8 +339,9 @@ function calcOtherModsGen4(baseDamage, attacker, defender, defAbility, move, fie
     }
 
     //iii. Spread
-    if (field.format !== "Singles" && move.isSpread) {
+    if (field.format !== "Singles" && move.isSpread && !field.isSingleTarget) {
         baseDamage = Math.floor(baseDamage * 3 / 4);
+        //description.isSingleTarget = field.isSingleTarget;
     }
 
     //iv. Weather

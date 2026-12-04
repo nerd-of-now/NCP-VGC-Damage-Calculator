@@ -2180,8 +2180,9 @@ function calcBaseDamage(attacker, basePower, attack, defense) {
 //8. General Damage Mods
 function calcGeneralMods(baseDamage, move, attacker, defender, defAbility, field, description, isCritical, typeEffectiveness, isQuarteredByProtect, hitsPhysical) {
     //a. Spread Move mod
-    if (field.format !== "Singles" && move.isSpread) {
+    if (field.format !== "Singles" && move.isSpread && !field.isSingleTarget) {
         baseDamage = pokeRound(baseDamage * 0xC00 / 0x1000);
+        //description.isSingleTarget = field.isSingleTarget;
     }
     //b. Parental Bond mod
     var childMod = gen >= 7 ? 0x0400 : 0x0800;
@@ -2482,7 +2483,7 @@ function checkAddCalcQualifications(attacker, defender, move, field, hitsPhysica
         resistBerry: false,
         multiscale: false,
         weakArmor: false,
-        parentalBond: attacker.ability === "Parental Bond" && move.hits === 1 && !move.hitRange && (field.format === "Singles" || !move.isSpread),
+        parentalBond: attacker.ability === "Parental Bond" && move.hits === 1 && !move.hitRange && (field.format === "Singles" || !move.isSpread || field.isSingleTarget),
         gooey: false,
         kee: false,
         maranga: false,

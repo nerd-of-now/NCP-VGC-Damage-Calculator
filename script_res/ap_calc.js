@@ -707,6 +707,23 @@ function removeTerrain() {
     $("input:radio[id='noterrain']").prop("checked", true);
 }
 
+function checkDoubles() {
+    if (this.value == 'Doubles') {
+        $(`.format-specific.gen-specific.g${gen}`).show();
+        if (localStorage['dex'] == 'natdex') {
+            $(`.format-specific.natdex-specific.n${gen}`).show();
+        }
+    }
+    else {
+        $(`.format-specific.gen-specific.g${gen}`).hide();
+        if (localStorage['dex'] == 'natdex') {
+            $(`.format-specific.natdex-specific.n${gen}`).hide();
+        }
+    }
+}
+
+$("input:radio[name=format]").on('change', checkDoubles);
+
 $(".item").bind("keyup change", function () {
     var thisMon = $(this).closest(".poke-info");
     setHitsVal(thisMon, thisMon.find("select.ability").val(), $(this).val());
@@ -2172,6 +2189,7 @@ function Field() {
     var isNightmare = [$("#nightmareL").prop("checked"), $("#nightmareR").prop("checked")];
     var isFlashFireChamps = /*(!isNeutralizingGas) ? */[$("#flashFireChampsR").prop("checked"), $("#flashFireChampsL").prop("checked")]/* : false*/;
     //Current guess is, given that it's now a status, it won't go away when Neutralizing Gas is active
+    var isSingleTarget = [$("#singleTargetL").prop("checked"), $("#singleTargetR").prop("checked")];
 
     this.getNeutralGas = function () {
         return isNeutralizingGas;
@@ -2195,11 +2213,11 @@ function Field() {
         terrain = "";
     };
     this.getSide = function (i) {
-        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i], isLeechSeed[i], isIngrain[i], isCurse[i], isBinding[i], isAquaRing[i], isNightmare[i], isFlashFireChamps[i]);
+        return new Side(format, terrain, weather, isGravity, isSR[i], spikes[i], isReflect[i], isLightScreen[i], isForesight[i], isHelpingHand[i], isFriendGuard[i], isBattery[i], isProtect[i], isPowerSpot[i], isSteelySpirit[i], isNeutralizingGas, isGMaxField[i], isFlowerGiftSpD[i], isFlowerGiftAtk[i], isTailwind[i], isSaltCure[i], isAuroraVeil[i], isSwamp[i], isSeaFire[i], isRedItem[i], isBlueItem[i], isCharge[i], isLeechSeed[i], isIngrain[i], isCurse[i], isBinding[i], isAquaRing[i], isNightmare[i], isFlashFireChamps[i], isSingleTarget[i]);
     };
 }
 
-function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge, isLeechSeed, isIngrain, isCurse, isBinding, isAquaRing, isNightmare, isFlashFireChamps) {
+function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLightScreen, isForesight, isHelpingHand, isFriendGuard, isBattery, isProtect, isPowerSpot, isSteelySpirit, isNeutralizingGas, isGmaxField, isFlowerGiftSpD, isFlowerGiftAtk, isTailwind, isSaltCure, isAuroraVeil, isSwamp, isSeaFire, isRedItem, isBlueItem, isCharge, isLeechSeed, isIngrain, isCurse, isBinding, isAquaRing, isNightmare, isFlashFireChamps, isSingleTarget) {
     this.format = format;
     this.terrain = terrain;
     this.weather = weather;
@@ -2234,6 +2252,7 @@ function Side(format, terrain, weather, isGravity, isSR, spikes, isReflect, isLi
     this.isAquaRing = isAquaRing;
     this.isNightmare = isNightmare;
     this.isFlashFireChamps = isFlashFireChamps;
+    this.isSingleTarget = isSingleTarget;
 }
 
 var gen, pokedex, setdex, setdexCustom, typeChart, moves, abilities, items, STATS, calculateAllMoves, calcHP, calcStat;
@@ -2534,6 +2553,8 @@ function clearField() {
     $("#nightmareR").prop("checked", false);
     $("#flashFireChampsL").prop("checked", false);
     $("#flashFireChampsR").prop("checked", false);
+    $("#singleTargetL").prop("checked", false);
+    $("#singleTargetR").prop("checked", false);
     if (gen == 7.5) {
         $("#singles").prop("checked", true);
     }

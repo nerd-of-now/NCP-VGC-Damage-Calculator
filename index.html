@@ -354,7 +354,7 @@
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Hail" id="hail" /><label class="btn btn-small btn-right gen-specific g3 g4 g5 g6 g7 g8" for="hail">Hail</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Snow" id="snow" /><label class="btn btn-small btn-right gen-specific g9 g10" for="snow">Snow</label>
                     </div>
-                    <div class="gen-specific g6 g7 natdex-specific n8 n9 n10" id="primal-weather" style="width: 23em; margin: 5px auto;" title="Select the current weather condition.">
+                    <div class="format-specific gen-specific g6 g7 natdex-specific n8 n9 n10" id="primal-weather" style="width: 23em; margin: 5px auto;" title="Select the current weather condition.">
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Harsh Sun" id="harsh-sun" /><label class="btn btn-wide btn-left" for="harsh-sun">Harsh Sun</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Heavy Rain" id="heavy-rain" /><label class="btn btn-wide btn-mid" for="heavy-rain">Heavy Rain</label>
                         <input class="btn-input calc-trigger" type="radio" name="weather" value="Strong Winds" id="strong-winds" /><label class="btn btn-xwide btn-right" for="strong-winds">Strong Winds</label>
@@ -365,7 +365,7 @@
                         <input class="btn-input calc-trigger" type="radio" name="gscWeather" value="Rain" id="gscRain" /><label class="btn btn-small btn-mid" for="gscRain">Rain</label>
                         <input class="btn-input calc-trigger" type="radio" name="gscWeather" value="Sand" id="gscSand" /><label class="btn btn-small btn-right" for="gscSand">Sand</label>
                     </div>
-                    <div class="gen-specific g6 g7 g8 g10 natdex-specific n9" id="auras" style="width: 22em; margin: 5px auto;" title="Select the current radiating aura.">
+                    <div class="format-specific gen-specific g6 g7 g8 g10 natdex-specific n9" id="auras" style="width: 22em; margin: 5px auto;" title="Select the current radiating aura.">
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Aura Break" id="aura-break" /><label class="gen-specific g6 g7 g8 btn btn-wide btn-left" for="aura-break">Aura Break</label>
                         <div class="gen-specific g10 divider" id="temp-fairyaura">
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -373,7 +373,7 @@
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Fairy Aura" id="fairy-aura" /><label class="btn btn-wide btn-mid" for="fairy-aura">Fairy Aura</label>
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="aura" value="Dark Aura" id="dark-aura" /><label class="gen-specific g6 g7 g8 btn btn-wide btn-right" for="dark-aura">Dark Aura</label>
                     </div>
-                    <div class="gen-specific g9 ruin-group natdex-specific n10" style="width: 21em; margin: 5px auto;" title="Select the current active Ruin abilities.">
+                    <div class="format-specific gen-specific g9 ruin-group natdex-specific n10" style="width: 21em; margin: 5px auto;" title="Select the current active Ruin abilities.">
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="ruin" value="Tablets of Ruin" id="tablets-of-ruin" /><label class="btn btn-xxxxwide btn-left" for="tablets-of-ruin">Tablets of Ruin <u>(-Atk)</u></label>
                         <input class="btn-input calc-trigger independent-field" type="checkbox" name="ruin" value="Vessel of Ruin" id="vessel-of-ruin" /><label class="btn btn-xxxxwide btn-right" for="vessel-of-ruin">Vessel of Ruin <u>(-SpA)</u></label>
                         <br />
@@ -400,7 +400,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="protectR" /><label class="btn btn-xwide" for="protectR">Protect</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g3 g4 g5 g6 g7 g8 g9 g10">
+                    <div class="btn-group format-specific gen-specific g3 g4 g5 g6 g7 g8 g9 g10">
                         <div class="left" title="Has this Pokémon's power been boosted by an ally's Helping Hand?">
                             <input class="btn-input calc-trigger" type="checkbox" id="helpingHandL" /><label class="btn btn-xwide" for="helpingHandL">Helping Hand</label>
                         </div>
@@ -442,6 +442,14 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="tailwindR" /><label class="btn btn-xwide" for="tailwindR">Tailwind</label>
                         </div>
                     </div>
+                    <div class="btn-group format-specific gen-specific g4 g5 g6 g7 g8 g9 g10">
+                        <div class="left" title="Is this the only Pokémon on the field affected by the other's spread moves?">
+                            <input class="btn-input calc-trigger" type="checkbox" id="singleTargetL" /><label class="btn btn-xwide" for="singleTargetL">Single Target</label>
+                        </div>
+                        <div class="right" title="Is this the only Pokémon on the field affected by the other's spread moves?">
+                            <input class="btn-input calc-trigger" type="checkbox" id="singleTargetR" /><label class="btn btn-xwide" for="singleTargetR">Single Target</label>
+                        </div>
+                    </div>
                     <div class="btn-group">
                         <div class="left" title="Has this Pokémon been afflicted with Leech Seed?">
                             <input class="btn-input calc-trigger" type="checkbox" id="leechSeedL" /><label class="btn btn-xwide" for="leechSeedL">Leech Seed</label>
@@ -450,7 +458,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="leechSeedR" /><label class="btn btn-xwide" for="leechSeedR">Leech Seed</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g5 g6 g7 g8 g9 natdex-specific n10">
+                    <div class="btn-group format-specific gen-specific g5 g6 g7 g8 g9 natdex-specific n10">
                         <div class="left" title="Has the opponent set up a sea of fire?">
                             <input class="btn-input calc-trigger" type="checkbox" id="seaFireL" /><label class="btn btn-wide btn-left" for="seaFireL">Sea of Fire</label>
                         </div>
@@ -472,7 +480,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="gMaxFieldR" /><label class="btn btn-xwide" for="gMaxFieldR">G-Max Field</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g5 g6 g7 g8 g9 g10">
+                    <div class="btn-group format-specific gen-specific g5 g6 g7 g8 g9 g10">
                         <div class="left" title="Is this Pokémon protected by an ally's Friend Guard?">
                             <input class="btn-input calc-trigger" type="checkbox" id="friendGuardL" /><label class="btn btn-xwide" for="friendGuardL">Friend Guard</label>
                         </div>
@@ -510,7 +518,7 @@
                             <input class="btn-input calc-trigger" type="radio" name="spikesR" value="3" id="spikesR3" /><label class="btn btn-wide btn-right" for="spikesR3">3 Spikes</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g4 g5 g6 g7 g8 natdex-specific n9 n10" id="flower-gift">
+                    <div class="btn-group format-specific gen-specific g4 g5 g6 g7 g8 natdex-specific n9 n10" id="flower-gift">
                         <div class="left" title="Does this Pokémon's ally have Flower Gift?">
                             <input class="btn-input calc-trigger" type="checkbox" id="flowerGiftL" /><label class="btn btn-xxwide" for="flowerGiftL">Flower Gift</label>
                         </div>
@@ -518,7 +526,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="flowerGiftR" /><label class="btn btn-xxwide" for="flowerGiftR">Flower Gift</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g8 g9 g10">
+                    <div class="btn-group format-specific gen-specific g8 g9 g10">
                         <div class="left" title="Does this Pokémon's ally have Steely Spirit?">
                             <input class="btn-input calc-trigger" type="checkbox" id="steelySpiritL" /><label class="btn btn-xwide" for="steelySpiritL">Steely Spirit</label>
                         </div>
@@ -526,7 +534,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="steelySpiritR" /><label class="btn btn-xwide" for="steelySpiritR">Steely Spirit</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g8 g9 natdex-specific n10">
+                    <div class="btn-group format-specific gen-specific g8 g9 natdex-specific n10">
                         <div class="left" title="Is this Pokémon boosted by an ally's Power Spot?">
                             <input class="btn-input calc-trigger" type="checkbox" id="powerSpotL" /><label class="btn btn-xwide" for="powerSpotL">Power Spot</label>
                         </div>
@@ -534,7 +542,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="powerSpotR" /><label class="btn btn-xwide" for="powerSpotR">Power Spot</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g7 g8 g9 natdex-specific n10">
+                    <div class="btn-group format-specific gen-specific g7 g8 g9 natdex-specific n10">
                         <div class="left" title="Has this Pokémon's power been boosted by an ally's Battery?">
                             <input class="btn-input calc-trigger" type="checkbox" id="batteryL" /><label class="btn btn-xwide" for="batteryL">Battery</label>
                         </div>
@@ -566,7 +574,7 @@
                             <input class="btn-input calc-trigger" type="checkbox" id="evoR" /><label class="btn btn-xwide" for="evoR"><img src="image_res/133.png"><br>Extreme Evoboost</label>
                         </div>
                     </div>
-                    <div class="btn-group gen-specific g9">
+                    <div class="btn-group format-specific gen-specific g9 g10">
                         <div class="left" title="Has this Pokémon eaten a Tatsugiri?">
                             <input class="btn-input calc-trigger" type="checkbox" id="tatsuL" /><label class="btn btn-xwide" for="tatsuL"><img src="image_res/Tatsugiri.png" width="58" height="58"><br>Commander</label>
                         </div>
