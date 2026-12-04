@@ -6937,6 +6937,510 @@ var SETDEX_GEN10 = {
         },
     },
 
+    //M-D
+    "Grumpig": {
+        "Bulked Out AV Support": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 28,
+                "sa": 0,
+                "sd": 6,
+                "sp": 0,
+            },
+            "nature": "Bold",
+            "item": "Assault Vest",
+            "moves": [
+                "Expanding Force",
+                "Snarl",
+                "Icy Wind",
+                "Mirror Coat",
+            ],
+        },
+    },
+    "Flygon": {
+        "Special Sash Tailwind": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Focus Sash",
+            "moves": [
+                "Draco Meteor",
+                "Earth Power",
+                "Struggle Bug",
+                "Tailwind",
+            ],
+        },
+    },
+    "Zangoose": {
+        "Speedy Toxic Boost Offense": {
+            "sps": {
+                "hp": 1,
+                "at": 32,
+                "df": 1,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Adamant",
+            "item": "Toxic Orb",
+            "moves": [
+                "Facade",
+                "Knock Off",
+                "Low Kick",
+                "Fake Out",
+            ],
+        },
+    },
+    "Seviper": {
+        '"Hey Jimmy! Gimme a Poison type with nothin\'!"': {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 0,
+                "sa": 2,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "ability": "Infiltrator",
+            "item": "Choice Scarf",
+            "moves": [
+                "Sludge Bomb",
+                "Snarl",
+                "Flamethrower",
+                "Acid Spray",
+            ],
+        },
+    },
+    "Kecleon": {
+        "Sash TR Protean Coverage": {
+            "sps": {
+                "hp": 32,
+                "at": 32,
+                "df": 2,
+                "sa": 0,
+                "sd": 0,
+                "sp": 0,
+            },
+            "nature": "Brave",
+            "item": "Focus Sash",
+            "moves": [
+                "Knock Off",
+                "Fake Out",
+                "Rock Slide",
+                "Trick Room",
+            ],
+        },
+    },
+    "Regirock": {
+        "Grassy Seed Body Press": {
+            "sps": {
+                "hp": 32,
+                "at": 4,
+                "df": 0,
+                "sa": 0,
+                "sd": 30,
+                "sp": 0,
+            },
+            "nature": "Adamant",
+            "item": "Grassy Seed",
+            "moves": [
+                "Rock Slide",
+                "Body Press",
+                "Stone Edge",
+                "Iron Defense",
+            ],
+        },
+    },
+    "Regice": {
+        "Specs Blizzard Spam": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 22,
+                "sa": 10,
+                "sd": 0,
+                "sp": 2,
+            },
+            "nature": "Modest",
+            "ability": "Ice Body",
+            "item": "Choice Specs",
+            "moves": [
+                "Blizzard",
+                "Ice Beam",
+                "Thunderbolt",
+                "Focus Blast",
+            ],
+        },
+    },
+    "Registeel": {
+        "Leftovers Body Press": {
+            "sps": {
+                "hp": 32,
+                "at": 0,
+                "df": 32,
+                "sa": 0,
+                "sd": 2,
+                "sp": 0,
+            },
+            "nature": "Impish",
+            "item": "Leftovers",
+            "moves": [
+                "Body Press",
+                "Heavy Slam",
+                "Sand Tomb",
+                "Iron Defense",
+            ],
+        },
+    },
+    "Latias": {
+        "Max Speed Mega Tailwind": {
+            "sps": {
+                "hp": 12,
+                "at": 0,
+                "df": 1,
+                "sa": 21,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Latiasite",
+            "moves": [
+                "Mist Ball",
+                "Draco Meteor",
+                "Aura Sphere",
+                "Tailwind",
+            ],
+        },
+    },
+    "Latios": {
+        "Max Speed Offense Mega": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Latiosite",
+            "moves": [
+                "Draco Meteor",
+                "Luster Purge",
+                "Aura Sphere",
+                "Ice Beam",
+            ],
+        },
+    },
+    "Porygon-Z": {
+        "Timid Specs Adaptability": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Choice Specs",
+            "moves": [
+                "Tri Attack",
+                "Ice Beam",
+                "Hyper Beam",
+                "Volt Switch",
+            ],
+        },
+    },
+    "Heatran": {
+        "Max SpAtk Shuca": {
+            "sps": {
+                "hp": 23,
+                "at": 0,
+                "df": 5,
+                "sa": 32,
+                "sd": 0,
+                "sp": 6,
+            },
+            "nature": "Modest",
+            "item": "Shuca Berry",
+            "moves": [
+                "Heat Wave",
+                "Earth Power",
+                "Power Gem",
+                "Flash Cannon",
+            ],
+        },
+    },
+    "Regigigas": {
+        "Weezing Waiting Room": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Adamant",
+            "item": "Life Orb",
+            "moves": [
+                "Crush Grip",
+                "Knock Off",
+                "Drain Punch",
+                "High Horsepower",
+            ],
+        },
+    },
+    "Cryogonal": {
+        "Sash Dozo Hater": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Focus Sash",
+            "moves": [
+                "Freeze-Dry",
+                "Icy Wind",
+                "Ice Beam",
+                "Haze",
+            ],
+        },
+    },
+    "Cobalion": {
+        "Grassy Seed Body Press Offense": {
+            "sps": {
+                "hp": 21,
+                "at": 0,
+                "df": 31,
+                "sa": 0,
+                "sd": 8,
+                "sp": 6,
+            },
+            "nature": "Impish",
+            "item": "Grassy Seed",
+            "moves": [
+                "Body Press",
+                "Iron Head",
+                "Stone Edge",
+                "Iron Defense",
+            ],
+        },
+    },
+    "Terrakion": {
+        "Max Speed Life Orb": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Jolly",
+            "item": "Life Orb",
+            "moves": [
+                "Rock Slide",
+                "Close Combat",
+                "Sacred Sword",
+                "High Horsepower",
+            ],
+        },
+    },
+    "Virizion": {
+        "Max Speed Life Orb": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Jolly",
+            "item": "Life Orb",
+            "moves": [
+                "Leaf Blade",
+                "Sacred Sword",
+                "Horn Leech",
+                "Stone Edge",
+            ],
+        },
+    },
+    "Regieleki": {
+        "Sash Electroweb Speed Control": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Focus Sash",
+            "moves": [
+                "Thunderbolt",
+                "Electroweb",
+                "Volt Switch",
+                "Electro Ball",
+            ],
+        },
+    },
+    "Regidrago": {
+        "Max Speed Life Orb Dragon Offense": {
+            "sps": {
+                "hp": 0,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 2,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Life Orb",
+            "moves": [
+                "Dragon Energy",
+                "Draco Meteor",
+                "Earth Power",
+                "Dragon Pulse",
+            ],
+        },
+    },
+    "Grafaiai": {
+        "Sash Prankster Parting Doodle": {
+            "sps": {
+                "hp": 1,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 1,
+                "sp": 32,
+            },
+            "nature": "Jolly",
+            "item": "Focus Sash",
+            "moves": [
+                "Gunk Shot",
+                "Super Fang",
+                "Parting Shot",
+                "Doodle",
+            ],
+        },
+    },
+    "Flamigo": {
+        "Sash Scrappy STAB Offense": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Jolly",
+            "item": "Focus Sash",
+            "moves": [
+                "Close Combat",
+                "Brave Bird",
+                "Wide Guard",
+                "Tailwind",
+            ],
+        },
+    },
+    "Dondozo": {
+        "Adamant Max Atk/Spe Commander Offense": {
+            "sps": {
+                "hp": 2,
+                "at": 32,
+                "df": 0,
+                "sa": 0,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Adamant",
+            "item": "Leftovers",
+            "moves": [
+                "Wave Crash",
+                "Order Up",
+                "Earthquake",
+                "Body Press",
+            ],
+        },
+    },
+    "Tatsugiri-Curly": {
+        "Max Speed Offense Commander Mega": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Tatsugirinite",
+            "moves": [
+                "Muddy Water",
+                "Draco Meteor",
+                "Icy Wind",
+                "Dragon Pulse",
+            ],
+        },
+    },
+    "Tatsugiri-Droopy": {
+        "Max Speed Offense Commander Mega": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Tatsugirinite",
+            "moves": [
+                "Muddy Water",
+                "Draco Meteor",
+                "Icy Wind",
+                "Dragon Pulse",
+            ],
+        },
+    },
+    "Tatsugiri-Stretchy": {
+        "Max Speed Offense Commander Mega": {
+            "sps": {
+                "hp": 2,
+                "at": 0,
+                "df": 0,
+                "sa": 32,
+                "sd": 0,
+                "sp": 32,
+            },
+            "nature": "Timid",
+            "item": "Tatsugirinite",
+            "moves": [
+                "Muddy Water",
+                "Draco Meteor",
+                "Icy Wind",
+                "Dragon Pulse",
+            ],
+        },
+    },
+
     //base
 
     //"": {
