@@ -554,7 +554,7 @@ function checkSupersweetSyrup(source, target) {
             target.boosts[AT] = Math.min(6, target.boosts[AT] + 2);
         }
         else if (target.ability === "Competitive") {
-            target.boosts[AT] = Math.min(6, target.boosts[SA] + 2);
+            target.boosts[SA] = Math.min(6, target.boosts[SA] + 2);
         }
     }
 }
@@ -1153,7 +1153,7 @@ function immunityChecks(move, attacker, defender, field, description, defAbility
         description.defenderAbility = defAbility;
         return { "damage": [0], "description": buildDescription(description) };
     }
-    if (move.name === "Fling" && cantFlingItem(attacker.item, attacker.name, defAbility)) {
+    if (move.name === "Fling" && cantFlingItem(attacker.item, attacker.name, defAbility, attacker.ability)) {
         description.attackerItem = attacker.item;
         return { "damage": [0], "description": buildDescription(description) };
     }

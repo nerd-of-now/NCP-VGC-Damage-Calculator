@@ -5750,6 +5750,7 @@ var MOVES_CHAMPIONS_NATDEX = $.extend(true, {}, MOVES_ZA_NATDEX, {
     'Snipe Shot': { bp: 85 },
     'Meteor Assault': { bp: 170 },
     'Double Shock': { isPunch: true },
+    //Reg M-D brought no changes
 
     //THE FOLLOWING IS SUBJECT TO CHANGE SINCE THEY ARE CHANGED IN THE CODE BUT NOT USABLE IN THE GAME
     'Gear Grind': { bp: 60 },

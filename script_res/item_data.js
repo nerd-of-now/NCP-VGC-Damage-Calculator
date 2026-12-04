@@ -640,7 +640,7 @@ function getFlingPower(item) {
         (item === 'Iron Ball' || (item === 'Big Nugget' && gen >= 8) || (gen == 4 && item === 'Klutz Iron Ball') ? 130
             : ['Hard Stone', 'Room Service'].indexOf(item) !== -1 ? 100
                 : item.indexOf('Plate') !== -1 || ['Deep Sea Tooth', 'Thick Club', 'Grip Claw'].indexOf(item) !== -1 ? 90
-                    : (item.indexOf('ite') !== -1 && item == 'Eviolite') || ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
+                    : item.indexOf('ite') !== -1 || ['Assault Vest', 'Weakness Policy', 'Blunder Policy',
                         'Heavy-Duty Boots', 'Quick Claw', 'Razor Claw', 'Safety Goggles'].indexOf(item) !== -1 ? 80
                         : ['Poison Barb', 'Dragon Fang', 'Power Anklet', 'Power Band', 'Power Belt', 'Power Bracer', 'Power Lens',
                             'Power Weight', 'Burn Drive', 'Chill Drive', 'Douse Drive', 'Shock Drive'].indexOf(item) !== -1 ? 70
@@ -783,7 +783,7 @@ function getZType(item) {
     }
 }
 
-var MEGA_STONE_USER_LOOKUP = {
+const MEGA_STONE_USER_LOOKUP = {
     'Abomasite': 'Abomasnow',
     'Absolite': 'Absol',
     'Aerodactylite': 'Aerodactyl',
@@ -881,7 +881,8 @@ var MEGA_STONE_USER_LOOKUP = {
 };
 
 function canMega(item, species) {
-    return item in MEGA_STONE_USER_LOOKUP && MEGA_STONE_USER_LOOKUP[item].includes(species);
+    return item in MEGA_STONE_USER_LOOKUP && (MEGA_STONE_USER_LOOKUP[item] == species
+        || (Array.isArray(MEGA_STONE_USER_LOOKUP[item]) && MEGA_STONE_USER_LOOKUP[item].includes(species)));
 }
 
 const SIGNATURE_Z_MOVE_LOOKUP = {
@@ -1025,12 +1026,14 @@ function cantRemoveItem(defItem, defSpecies, terrain) {
         || (defSpecies === "Silvally" && defItem.indexOf(" Memory") !== -1);
 }
 
-function cantFlingItem(atItem, atSpecies, defAbility) {
-    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf(" ium Z") !== -1 || ["Red Orb", "Blue Orb", "Rusted Sword", "Rusted Shield"].indexOf(atItem) !== -1
+function cantFlingItem(atItem, atSpecies, defAbility, atAbility) {
+    return atItem === "" || atItem === 'Klutz' || atItem.indexOf(" Gem") !== -1 || atItem.indexOf("ium Z") !== -1 || ["Red Orb", "Blue Orb", "Rusted Sword", "Rusted Shield"].indexOf(atItem) !== -1
         || (atSpecies === 'Giratina-Origin' && atItem === "Griseous Orb")
         || (atSpecies === 'Arceus' && atItem.indexOf(" Plate") !== -1)
         || (atSpecies === 'Genesect' && atItem.indexOf(" Drive") !== -1)
         || (atSpecies === 'Silvally' && atItem.indexOf(" Memory") !== -1)
         || canMega(atItem, atSpecies)
-        || (["As One", "Unnerve"].indexOf(defAbility) !== -1 && atItem.indexOf(" Berry") !== -1);
+        || (["As One", "Unnerve"].indexOf(defAbility) !== -1 && atItem.indexOf(" Berry") !== -1)
+        || (['Protosynthesis', 'Quark Drive'].includes(atAbility) && atSpecies in PARADOX_LIST);
 }
+

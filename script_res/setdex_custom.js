@@ -34,7 +34,6 @@ var showdownToCalcFormes = {
     "Genesect-Chill": "Genesect",
     "Genesect-Douse": "Genesect",
     "Genesect-Shock": "Genesect",
-    "Meowstic": "Meowstic-M",
     "Oricorio": "Oricorio-Baile",
     "Magearna-Original": "Magearna",
     "Sinistea-Antique": "Sinistea",
@@ -52,7 +51,6 @@ var calcToShowdownFormes = {
     "Pikachu-Pop Star": "Pikachu-Pop-Star",
     "Pikachu-Ph.D.": "Pikachu-PhD",
     "Pikachu-Cap": "Pikachu-Partner",
-    "Meowstic-M": "Meowstic",
     "Pumpkaboo-Average": "Pumpkaboo",
     "Gourgeist-Average": "Gourgeist",
     "Zygarde-10%": "Zygarde-10",
@@ -245,6 +243,9 @@ function processSave(string, spreadName, sidebarUsed, setGen = gen) {
             if (checkMega != -1) {
                 if (species == "Floette-Mega") {
                     species = "Floette-Eternal";
+                }
+                else if (species == "Meowstic-M-Mega") {
+                    species = "Meowstic";
                 }
                 else {
                     species = species.substring(0, checkMega);
@@ -968,6 +969,9 @@ function getExportSpecies(set, setMoves) {
         }
         else if (set.name == "Floette-Eternal") {
             exportSpecies = "Floette-Mega";
+        }
+        else if (set.name == "Meowstic") {
+            exportSpecies = "Meowstic-M-Mega";
         }
         else if (!(set.name.includes("Zygarde"))) {
             exportSpecies = set.name + "-Mega";

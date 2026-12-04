@@ -174,7 +174,7 @@ $("select.team-selector").bind("change", function () {
 
 function imgChangeCriteria(monName, sourceElem) {
     let finalBool = false;
-    let megaStoneIndex = Object.values(MEGA_STONE_USER_LOOKUP).indexOf(monName);
+    let megaStoneIndex = Object.values(MEGA_STONE_USER_LOOKUP).flat().indexOf(monName);
     //Kangaskhanite is only chosen because it's in every game with megas and thus will properly check for the presence of Megas
     if (((monName.includes("Zygarde") || megaStoneIndex !== -1) && items.includes('Kangaskhanite'))) {
         finalBool = true;
@@ -422,7 +422,8 @@ function getSidebarImg(teamslotImgID, displayName) {
         displayName = calcToShowdownFormes[displayName];
     }
 
-    if (setDetails.item in MEGA_STONE_USER_LOOKUP && MEGA_STONE_USER_LOOKUP[setDetails.item].includes(displayName)) {
+    if (setDetails.item in MEGA_STONE_USER_LOOKUP && (MEGA_STONE_USER_LOOKUP[setDetails.item] == displayName)
+        || (Array.isArray(MEGA_STONE_USER_LOOKUP[setDetails.item]) && MEGA_STONE_USER_LOOKUP[setDetails.item].includes(displayName))) {
         if (setDetails.item.includes(" Orb")) {
             displayName = displayName + '-Primal';
         }
