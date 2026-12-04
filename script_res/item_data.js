@@ -1034,6 +1034,6 @@ function cantFlingItem(atItem, atSpecies, defAbility, atAbility) {
         || (atSpecies === 'Silvally' && atItem.indexOf(" Memory") !== -1)
         || canMega(atItem, atSpecies)
         || (["As One", "Unnerve"].indexOf(defAbility) !== -1 && atItem.indexOf(" Berry") !== -1)
-        || (['Protosynthesis', 'Quark Drive'].includes(atAbility) && atSpecies in PARADOX_LIST);
+        || (['Protosynthesis', 'Quark Drive'].includes(atAbility) && atItem == 'Booster Energy');
 }
 
