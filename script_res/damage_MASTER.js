@@ -328,7 +328,7 @@ function getFinalSpeed(pokemon, weather, tailwind, swamp, terrain) {
     {
         otherSpeedMods *= 1.5;
     } //e. Slow Start
-    else if (pokemon.ability === "Slow Start")
+    else if (pokemon.ability === "Slow Start" && pokemon.abilityOn)
     {
         otherSpeedMods *= 0.5;
     } //f. 2x Abilities
@@ -687,7 +687,7 @@ function checkEmbodyAspect(pokemon) {
 
 //If we play VGC on a game with Ash Greninja I should just delete this function
 function checkBattleBond(pokemon) {
-    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen == 9) {
+    if (pokemon.ability === 'Battle Bond' && pokemon.abilityOn && gen >= 9) {
         pokemon.boosts[AT] = Math.min(6, pokemon.boosts[AT] + 1);
         pokemon.boosts[SA] = Math.min(6, pokemon.boosts[SA] + 1);
         pokemon.boosts[SP] = Math.min(6, pokemon.boosts[SP] + 1);
@@ -1372,11 +1372,11 @@ function basePowerFunc(move, description, turnOrder, attacker, defender, field, 
         //c.iii. Crush Grip, Wring Out, Hard Press
         case "Crush Grip":
         case "Wring Out":
-            basePower = Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(120 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
         case "Hard Press":
-            basePower = Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100);
+            basePower = Math.max(1, Math.floor(pokeRound(100 * 100 * Math.floor(defender.curHP * 0x1000 / defender.maxHP) / 0x1000) / 100));
             description.moveBP = basePower;
             break;
 

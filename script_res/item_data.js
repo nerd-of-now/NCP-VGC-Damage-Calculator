@@ -653,7 +653,7 @@ function getFlingPower(item) {
                                             'Razor Fang', 'Soul Dew', 'Spell Tag', 'Toxic Orb', 'Twisted Spoon', 'Absorb Bulb', 'Adrenaline Orb',
                                             'Berry Juice', 'Binding Band', 'Eject Button', 'Float Stone', 'Light Clay', 'Luminous Moss',
                                             'Metronome', 'Protective Pads', 'Shell Bell', 'Throat Spray', 'Covert Cloak', 'Loaded Dice',
-                                            'Ability Shield', 'Booster Energy', 'Clear Amulet', 'Punching Glove', 'Big Nugget'].indexOf(item) !== -1 ? 30
+                                            'Ability Shield', 'Booster Energy', 'Clear Amulet', 'Mirror Herb', 'Punching Glove', 'Big Nugget'].indexOf(item) !== -1 ? 30
                                             : 10)
         : isInt;
 }

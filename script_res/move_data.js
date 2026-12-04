@@ -5836,6 +5836,6 @@ var MOVES_CHAMPIONS = {};
     'Slash', 'Milk Drink', 'Shift Gear', 'Zing Zap', 'Snipe Shot', 'Jaw Lock', 'Octolock', 'Court Change', 'Drum Beating', 'Pyro Ball', 'Overdrive',
     'Meteor Assault', 'Glaive Rush', 'Revival Blessing', 'Double Shock',
     //Moves available starting Regulation M-D
-    'Conversion', 'Conversion 2', 'Luster Purge', 'Mist Ball', 'Crush Grip', 'Magma Storm', 'Thunder Cage', 'Dragon Energy', 'Doodle',
+    'Conversion', 'Conversion 2', 'Luster Purge', 'Mist Ball', 'Crush Grip', 'Magma Storm', 'Thunder Cage', 'Dragon Energy','Order Up', 'Doodle',
 ].forEach(e => MOVES_CHAMPIONS[e] = MOVES_CHAMPIONS_NATDEX[e]);
 //Spit Up is commented out because it hasn't been implemented
