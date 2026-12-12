@@ -13943,7 +13943,7 @@ var POKEDEX_SS_NATDEX = $.extend(true, {}, POKEDEX_SM, {
             "sp": 25
         },
         "w": 2.5,
-        "ab": "Skwovet",
+        "ab": "Cheek Pouch",
         "canEvolve": true,
     },
     "Greedent": {

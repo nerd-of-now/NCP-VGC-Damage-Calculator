@@ -451,6 +451,9 @@ function processSave(string, spreadName, sidebarUsed, setGen = gen) {
             else if (sidebarUsed && a < 6) {
                 if (!sidebarCleared) {
                     newTeam(sidebarUsed);
+                    if (spreadName in SAVED_TEAMS) {
+                        spreadName = document.getElementById(`p${sidebarUsed}-team-name`).value;
+                    }
                     document.getElementById(`p${sidebarUsed}-team-name`).value = spreadName;
                     changeTeamName(sidebarUsed, spreadName);
                 }
