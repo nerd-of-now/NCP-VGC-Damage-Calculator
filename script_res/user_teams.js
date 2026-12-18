@@ -331,10 +331,12 @@ function clearSidebar(pnum) {
 }
 
 function removeSidebarTeam(pnum) {
-    for (var i = SAVED_TEAMS[LOADED_TEAMS[pnum]].length; i > 0; i--) {
-        removeSidebarSlot(pnum, i);
+    if (LOADED_TEAMS[pnum] != '') {
+        for (var i = SAVED_TEAMS[LOADED_TEAMS[pnum]].length; i > 0; i--) {
+            removeSidebarSlot(pnum, i);
+        }
+        deleteTeam(pnum);
     }
-    deleteTeam(pnum);
 }
 
 function reloadSidebar(pnum) {
